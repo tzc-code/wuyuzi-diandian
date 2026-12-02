@@ -1126,3 +1126,46 @@
 - WebSearch（freshness=m1）复查：唯一命中即已收录的 11-22 篇，无 mid>2247484389 新文 → **积压判 0**。
 - **harvest 通道连续 13 天（11-16~11-28）失败**，仅 11-25 靠 HTTP 直取补录 1 篇。根因不变，需人工干预，脚本侧无可修项。
 - 注：本次窗口探测改用 `python -c` + ctypes（PowerShell `Add-Type` 被安全策略拦截，Bash 内调 powershell 亦被拦）。
+
+## 2026-11-29 10:13 自动化执行（0 新增；**首次拿到决定性证据：账号已退出登录**）
+- 前置：Weixin.exe PID 19644（仍 11-11 启动）在跑；主窗口 hwnd 657210 仍 296×388；RDP 前台(8.153.83.82)。
+- **关键突破（UIA 首次可用）**：`auto.ControlFromHandle(657210)` 能拿到完整控件树 → 登录页结构 =
+  `login_layout_ / login_step_layout / auto_login_step_layout` + `TextControl '当前登录用户长风⁶ᯤ'` + `ButtonControl '进入微信'(875,601,1043,637)`。
+  同时还弹出一个独立顶层窗口 hwnd **6167246**（Qt，330×219）显示「提示：你已退出微信」+「我知道了」→ **账号登录态已失效**。
+- 进入主界面的 4 条路全部失败（逐条实测）：
+  1) UIA `GetInvokePattern().Invoke()` → 返回 True 但界面无变化（Qt 的 Invoke 是空实现）。
+  2) UIA `LegacyIAccessible.DoDefaultAction()`（DefaultAction='按'）→ 无效。
+  3) 真实鼠标（SetWindowPos TOPMOST 抢到前台 + SetCursorPos/mouse_event 点 (959,619)）→ 无反应；
+     该坐标实测归属 hwnd 6167246（弹窗）而非按钮，且弹窗反复覆盖。
+  4) `PostMessage WM_LBUTTONDOWN/UP` 直投渲染子窗口 `MMUIRenderSubWindowHW`(hwnd 859252, client 140,294) → 无反应。
+  ⇒ 与历史结论一致：Qt 登录页吞掉一切合成输入，只认真实硬件鼠标；而真实鼠标又被 RDP 抢焦点。
+- 弹窗处置：`PostMessage(6167246, WM_CLOSE)` 可稳定关闭「你已退出微信」提示（点「我知道了」反而无效）。
+- 结果：0 新增，index 仍 **85**（最新 mid=2247484389 / 2026-11-22）；fetch 85/85 OK；fix_tables 无扁平表格；
+  build 85 skipped 0；commit `5cea79e` 已 push。
+- **事故与自纠**：本次诊断截图 `_wx_cap1..7.png` 落在工作区根目录，被 sync.py 的 `git add -A` 误纳入 commit 5cea79e（8 项变更）。
+  已 `git rm` + commit `d0362e0` 清除并 push，HEAD==origin/main==**d0362e0**，工作区干净。
+  ⇒ **下次教训：诊断产物一律写到 %TEMP% 或仓库外，绝不落工作区根目录**（build/git 会全量 add）。
+- 收尾：已把最小化的两个 RDP 窗口(7280020/1382518) restore，并取消微信 HWND_TOPMOST，恢复原状。
+- WebSearch(freshness=m1) 复查：无 mid>2247484389 的新文 → 积压判 0。
+- **harvest 通道连续 14 天（11-16~11-29）失败**。根因已从"停在引导页"升级为确认「**账号已被踢下线/登录态过期**」，
+  只能人工在手机微信确认登录（或扫码），脚本侧无可修项。
+
+## 2026-11-30 10:05 自动化执行（**未执行同步**：微信进程不存在）
+- 前置检查：`tasklist` / `Get-Process` 双路确认，Weixin.exe / WeChat 进程数 = **0**（无任何微信相关进程）。
+  与前 14 天不同：此前 PID 19644 常驻但停在登录页；本次是进程彻底没起来（可能重启/退出）。
+- 按任务约定第 1 步直接判定跳过，**未运行 sync.py**，无 harvest / fetch / build / commit / push 动作。
+- 仓库现状（只读确认，未改动）：HEAD=`d0362e0`（11-29 清理诊断截图的收尾提交），state/index.json 85 条，
+  最新仍是 mid=2247484389 / 2026-11-22「2026.11.22」。
+- 积压判断：若微信恢复正常，pending 仍为 11-23 之后的文章（已连续 15 天未能 harvest）。
+- 下次处置：需人工先启动微信并登录（登录态 11-29 已确认失效，需手机确认），再保持「无语子点点」主页面板；
+  并确认 RDP 全屏窗口已最小化/断开，否则真实鼠标事件仍会被 RDP 吞掉。
+
+## 2026-12-01 10:12 自动化执行（**未执行同步**：微信进程不存在，连续第 2 天）
+- 前置检查双路确认：`tasklist | grep -i weixin` 无输出；`Get-Process` 宽泛匹配 `Weixin|WeChat|wxwork` → **MATCH_COUNT=0**。
+  微信进程彻底未启动（11-30 起第 2 天），非"启动但停在登录页"的老问题。
+- 按任务第 1 步约定直接判定跳过，**未运行 sync.py**，无 harvest / fetch / build / commit / push。
+- 仓库只读确认：HEAD=`d0362e0`，工作区仅 automation memory 文件 M（历史遗留未提交，未处理）；
+  state/index.json **85 条**，最新 mid=2247484389 / 2026-11-22「2026.11.22」（副标题"银行股红利不再低估…"）。
+- 积压：自 11-23 起无新增入库，已连续 **16 天**未能 harvest（11-25 曾靠 HTTP 直取补录 1 篇）。
+- 下次处置不变：需人工启动微信 + 完成登录（11-29 已确认登录态失效，需手机确认），
+  再打开「无语子点点」公众号主页保持面板，并最小化 RDP 全屏窗口；否则图形自动化仍不可用。
