@@ -1344,5 +1344,69 @@
    }
   ],
   "unresolved": []
+ },
+ "2247484405": {
+  "title": "继续瞎写",
+  "subtitle": "欧洲统一困境与美国战略对抗",
+  "subtitle_src": "llm",
+  "date": "2026-12-01",
+  "datetime": "2026-12-01 19:27",
+  "url": "https://mp.weixin.qq.com/s?__biz=MzYzMTIxMjk4NQ==&mid=2247484405&idx=1&sn=81ff728e63dffde98451fa7e837d7a6b&chksm=f1092afbf1bdc3e3b4e157662171746462b90541a6bf93d7cc11641a88dda653687db7e654d7&scene=126",
+  "file": "articles/2026-12-01 继续瞎写.md",
+  "imgs": 1,
+  "chars": 1494,
+  "refs": [
+   {
+    "mid": "2247484330",
+    "title": "石油和粮食",
+    "file": "articles/2026-09-18 石油和粮食.md"
+   }
+  ],
+  "ext": [],
+  "unresolved": []
+ },
+ "2247484397": {
+  "title": "船舶",
+  "subtitle": "重资产崛起：全球价值重估与中国机遇",
+  "subtitle_src": "llm",
+  "date": "2026-11-29",
+  "datetime": "2026-11-29 07:31",
+  "url": "https://mp.weixin.qq.com/s?__biz=MzYzMTIxMjk4NQ==&mid=2247484397&idx=1&sn=f4908196ef1bf78b36b55ce952a896e8&chksm=f1e6b05faccb130dc9778cb379bcd1924f433aedd55e2176e40b4bf35d9e31141be0fc2c6830&scene=126",
+  "file": "articles/2026-11-29 船舶.md",
+  "imgs": 0,
+  "chars": 6258,
+  "refs": [
+   {
+    "mid": "2247483659",
+    "title": "美伊战争简单分析",
+    "file": "articles/2026-04-13 美伊战争简单分析.md"
+   },
+   {
+    "mid": "2247483911",
+    "title": "中美对比",
+    "file": "articles/2026-05-02 中美对比.md"
+   },
+   {
+    "mid": "2247484173",
+    "title": "。。。。",
+    "file": "articles/2026-08-26 。。。。.md"
+   }
+  ],
+  "ext": [],
+  "unresolved": []
+ },
+ "2247484393": {
+  "title": "上证50",
+  "subtitle": "上证50：大盘蓝筹仍是投资香饽饽",
+  "subtitle_src": "llm",
+  "date": "2026-11-28",
+  "datetime": "2026-11-28 14:29",
+  "url": "https://mp.weixin.qq.com/s?__biz=MzYzMTIxMjk4NQ==&mid=2247484393&idx=1&sn=f352a07dccb41404e520c6256c7d8887&chksm=f15bfcdbf5300265bc90b569f35bbdabe7fa2ab430306e42594f7b084135c234ed6bd2d00227&scene=126",
+  "file": "articles/2026-11-28 上证50.md",
+  "imgs": 0,
+  "chars": 621,
+  "refs": [],
+  "ext": [],
+  "unresolved": []
  }
 }
