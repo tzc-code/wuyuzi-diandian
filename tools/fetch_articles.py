@@ -126,7 +126,8 @@ def download_img(url, referer='https://mp.weixin.qq.com/'):
         if ext == '.jpeg' or ext == '.jfif':
             ext = '.jpg'
         hn = hashlib.md5(url.encode()).hexdigest()[:16]
-        fn, path, rel = hn + ext, os.path.join(IMG_DIR, hn + ext), 'images/' + hn + ext
+        # md 位于 articles/ 子目录，相对引用需带 ../ 才能指到仓库根的 images/
+        fn, path, rel = hn + ext, os.path.join(IMG_DIR, hn + ext), '../images/' + hn + ext
         if os.path.exists(path) and os.path.getsize(path) > 0:
             return rel
         r = requests.get(url, headers={**HEADERS, 'Referer': referer}, timeout=30)

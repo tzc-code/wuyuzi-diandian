@@ -1185,3 +1185,11 @@
 - 中断事故：用户在第 2 次 run 的 fetch→build 之间手动中断对话，后台 sync 进程被终止，index 仍 85；
   已单独补跑 fix_tables + build_repo + git commit/push 收尾。**下次若中途被中断，先查 store/index 数量差，再补跑 build_repo + git 即可，不必重跑 harvest。**
 - 收尾：已恢复 Chrome 前台、微信最小化，诊断产物全在 %TEMP%（未落工作区）。
+
+## 2026-12-02 10:40 图片加载失败修复（commit `2c0c1a6`）
+- 大王反馈新文章图片加载失败 → 定位为**长期潜伏 bug**：`markdownify` 把 `<img src="\x00IMG0\x00">` 转成 `![](\x00IMG0\x00)`，
+  `to_markdown()` 只 re.sub 中间占位符，残留外壳 `![](` + `)` → 渲染成 `![](\n\n![图](images/xxx.jpg)\n\n)` 坏图。
+  影响 **20 篇**（不止新文章；自 04-13 起累积），共约 78 处坏壳。
+- 修复 `tools/fetch_articles.py` 的 `to_markdown()`：先 `re.sub(r'!\[\]\(\x00IMG(\d+)\x00\)', repl, text)` 连壳替换，
+  再裸占位符兜底；重建 build_repo → 88 篇空壳清零、79 处图片引用全部对应本地文件（79/79 无缺失）。
+- commit `2c0c1a6`（23 文件）已 push，HEAD==origin/main。以后再抓新文章不会再产生空壳。
