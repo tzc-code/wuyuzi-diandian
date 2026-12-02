@@ -150,6 +150,10 @@ def to_markdown(inner, imgs, localize=True):
             return ''
         u = download_img(imgs[i])
         return '\n\n![图](%s)\n\n' % u
+    # markdownify 把 <img src="\x00IMG0\x00"> 转成 ![](\x00IMG0\x00)：
+    # 必须连同外壳 ![](...) 一起替换，否则残留空壳 ![](\n\n![图](...)\n\n)，
+    # 渲染时外层空壳被当成坏图片 → 图片加载失败。
+    text = re.sub(r'!\[\]\(\x00IMG(\d+)\x00\)', repl, text)
     return re.sub(r'\x00IMG(\d+)\x00', repl, text)
 
 def safe_name(s, maxlen=60):
