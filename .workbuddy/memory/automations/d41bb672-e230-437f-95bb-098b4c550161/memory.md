@@ -1169,3 +1169,19 @@
 - 积压：自 11-23 起无新增入库，已连续 **16 天**未能 harvest（11-25 曾靠 HTTP 直取补录 1 篇）。
 - 下次处置不变：需人工启动微信 + 完成登录（11-29 已确认登录态失效，需手机确认），
   再打开「无语子点点」公众号主页保持面板，并最小化 RDP 全屏窗口；否则图形自动化仍不可用。
+
+## 2026-12-02 10:29 自动化执行（**突破：harvest 恢复，新增 3 篇**）
+- 前置：Weixin.exe 5 进程在跑（12-01 曾完全没进程），窗口 hwnd=141262 已登录到聊天列表（不再是 11-29 的「已退出微信」引导页）。
+- 第 1 次 sync.py（10:14）：harvest 失败——`扫描 25s 未发现 WeChatAppEx 渲染的页面`，
+  `is_logged_in()` 误判「未登录」；实测账号已登录，根因是**没有打开该号 WebView**（不在公众号主页）。
+  该轮 fetch 85/85、build 85、commit `8446329` 已 push（仅 README 时间戳 + automation memory）。
+- 人工干预打开 WebView 的关键（可复用）：微信搜索框搜「无语子点点」→ 最近搜索项用 **PostMessage WM_LBUTTONDOWN/UP 到搜索弹窗 hwnd** 触发搜索
+  （普通 SetCursorPos+mouse_event 无效）→ 点账号卡片打开文章页（带 mid=2247484405 的完整 URL）。
+  **本机 `GetSystemMetrics(SM_SWAPBUTTON)=1`（鼠标左右键互换）**：`mouse_event LEFTDOWN` 实为右键 → 弹右键菜单；
+  需用 `SendInput` 且 `RIGHTDOWN/UP` 才等效左键。另：Chrome 最大化会盖住微信，需先 minimize Chrome 再置前微信。
+- 第 2 次 sync.py（10:21）：harvest 命中 WebView → goto_profile 成功 → 增量收 3 篇新文（至 mid=2247484389 停止），
+  fetch 88/88 OK（store 88 篇均 ok+inner 非空），build 88，commit `999d788` 已 push，HEAD==origin/main，工作区干净。
+- 新增：2026-12-01「继续瞎写」(mid 2247484405)、2026-11-29「船舶」(mid 2247484397)、2026-11-28「上证50」(mid 2247484393)。
+- 中断事故：用户在第 2 次 run 的 fetch→build 之间手动中断对话，后台 sync 进程被终止，index 仍 85；
+  已单独补跑 fix_tables + build_repo + git commit/push 收尾。**下次若中途被中断，先查 store/index 数量差，再补跑 build_repo + git 即可，不必重跑 harvest。**
+- 收尾：已恢复 Chrome 前台、微信最小化，诊断产物全在 %TEMP%（未落工作区）。
