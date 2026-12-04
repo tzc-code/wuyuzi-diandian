@@ -1193,3 +1193,9 @@
 - 修复 `tools/fetch_articles.py` 的 `to_markdown()`：先 `re.sub(r'!\[\]\(\x00IMG(\d+)\x00\)', repl, text)` 连壳替换，
   再裸占位符兜底；重建 build_repo → 88 篇空壳清零、79 处图片引用全部对应本地文件（79/79 无缺失）。
 - commit `2c0c1a6`（23 文件）已 push，HEAD==origin/main。以后再抓新文章不会再产生空壳。
+- **紧接着大王反馈仍加载失败 → 第二层根因**：图片实际在仓库根 `images/`，但 md 在 `articles/` 子目录，
+  引用写 `images/xxx.jpg` 会解析成 `articles/images/xxx.jpg`（不存在）→ **79 处图片全挂**。
+  之前校验用仓库根为基准，误报"79/79 OK"——**校验必须从 md 所在目录解析相对路径**。
+- 修 `fetch_articles.py` 第 129 行 rel 改为 `'../images/' + hn + ext`，重建 88 篇 → 以 articles/ 为基准 79/79 可解析。
+  commit `8c47e5c`（24 文件）已 push，HEAD==origin/main，工作区干净。
+- 教训：修完必须用**预览面板/GitHub 的真实基准**（md 所在目录）校验相对路径，别用仓库根。
