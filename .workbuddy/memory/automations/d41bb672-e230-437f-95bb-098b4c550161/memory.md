@@ -1199,3 +1199,17 @@
 - 修 `fetch_articles.py` 第 129 行 rel 改为 `'../images/' + hn + ext`，重建 88 篇 → 以 articles/ 为基准 79/79 可解析。
   commit `8c47e5c`（24 文件）已 push，HEAD==origin/main，工作区干净。
 - 教训：修完必须用**预览面板/GitHub 的真实基准**（md 所在目录）校验相对路径，别用仓库根。
+
+## 2026-12-04 10:04 自动化执行（新增 1 篇，push `b0faa52`）
+- 前置：Weixin.exe 5 进程在跑；第 1 次 sync.py（10:07）harvest 仍报
+  `扫描 25s 未发现 WeChatAppEx 渲染的页面` + 「未登录」→ **实为误判**：截图确认微信已登录在主界面。
+- **本次踩通一条新的 WebView 打开路径（比搜索框可靠，建议沿用）**：
+  ① 左侧 `通讯录` 图标 → ② 列表顶部「公众号、服务号(N)」→ ③ 列表按拼音滚动到 W 段（216 个号，约 120 格滚轮）→
+  ④ 点「无语子点点」进资料卡 → ⑤ 点 `查看历史消息` → 右侧打开 `SubscriptionProfile/profile.html` WebView。
+  - 该 WebView 在窗口右半（x≈1142+），**窗口会从 844px 自动撑到 1288px**；截图必须用 `GetWindowRect` 全尺寸，否则会漏看。
+  - 搜索框路线本次失败：点开面板后输关键词正常出结果，但**点「无语子点点」条目只会关掉面板**（物理 SendInput 右键等效左键、`PostMessage` 到 `Qt51514QWindowToolSaveBits` 弹窗 均无效），Enter 也只关面板。
+- 第 2 次 sync.py（10:12）：harvest 命中 WebView→on profile→增量收 **1 篇**（mid=2247484409）后报 `!! 回不了主页, 中止`；
+  fetch 89/89 OK、build 89、commit `b0faa52` 已 push，HEAD==origin/main，工作区干净。
+- 新增：2026-12-02 23:11「纪念一下」（副标题：巴菲特神话落幕…），正文无图（0 处引用），无空壳。
+- 因 harvest 是"拿到 1 篇就中止"，另用截图复核列表顶部仍为「星期三(12-02)」→ 断言 12-03/12-04 无发文，积压 0。
+- 收尾：已将微信最小化复原，诊断脚本与截图全部在 %TEMP% 且已删除（未落工作区）。
