@@ -1248,3 +1248,20 @@
   fetch 89/89 OK、build 89 skipped 0、commit `0856fe1`（README 时间戳 + automation memory）已 push，HEAD==origin/main，工作区干净。
 - 结论：**0 新增**。列表顶部仍是「星期三 纪念一下」（12-02），断言 12-03~12-06 无发文。
 - 收尾：微信已最小化复原；诊断截图全部在 %TEMP% 且已删；articles 89 个 md / images 79 张未变。
+
+## 2026-12-07 12:06 自动化执行（0 新增，harvest 成功，push `79363e9`）
+- 前置：Weixin.exe 5 进程在跑；主窗口 hwnd=266726 最小化 (-32000)，无 WebView → 先手工打开 WebView 再跑 sync。
+- **竖栏点击偏移规则（新发现，重要）**：左侧竖栏图标「绘制位置」与「命中区」相差约 **40px，命中区在上方**。
+  实测：像素聚类得图标绘制在 avatar 71 / 聊天 190 / 通讯录 232 / 收藏 271 / 发现 316；
+  **点 y=230（≈通讯录绘制位）实际打开的是「收藏」**，点 y=192 才命中通讯录（tooltip 验证）。
+  ⇒ 想点画在 Y 的竖栏图标，要点 **Y-40**；悬停 tooltip 是最快的验证手段（SetCursorPos 后截图看 tooltip 文字）。
+- 本次 WebView 打开路径（比 12-04/12-06 更短，**下次优先用这条**）：
+  `SetWindowPos(hwnd,0,-1827,214,844,762,SWP_SHOWWINDOW)` 恢复原尺寸 → 点竖栏通讯录(45,192)(图像坐标)
+  → 通讯录页右侧**直接就是「无语子点点」资料卡**（上次选中残留）→ 点「查看历史消息」(575,263)
+  → 窗口自动 844→1288 宽 = WebView 已开。**无需滚 W 段**。
+- 坐标约定：图像原点 = 屏幕 (-1837, 204)（截图从窗口整流外扩 10px 起）；SM_SWAPBUTTON=1 用 RIGHTDOWN/UP 等效左键。
+- sync.py（12:04→12:06，约 2.5min）：harvest 命中 `SubscriptionProfile/profile.html` →
+  增量已知 89，**idx0 = 「纪念一下」mid=2247484409 即最新，立即增量结束**；fetch 89/89 OK、build 89 skipped 0、
+  commit `79363e9`（README 时间戳 + automation memory）已 push，HEAD==origin/main==79363e9，工作区干净。
+- 结论：**0 新增**。列表顶部仍是「星期三 纪念一下」(12-02) → 12-03~12-07 无发文，积压 0。
+- 收尾：微信已 SW_MINIMIZE 复原；%TEMP%/wyz_diag 已删，未落工作区。
