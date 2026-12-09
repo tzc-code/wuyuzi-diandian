@@ -1279,3 +1279,17 @@
 - 新增：**2026-12-08 02:43「摸鱼」**（副标题：比特币泡沫与A股价值探析，mid=2247484415），正文无图（0 处引用）。
 - 现状：articles 90 个 md / images 79 张；积压 0。
 - 收尾：微信已 SW_MINIMIZE 复原；%TEMP%/wyz_diag 已删，未落工作区。
+
+## 2026-12-09 12:06 自动化执行（0 新增，harvest 成功，push `baca8f0`）
+- 前置：Weixin.exe 5 进程在跑；主窗口 hwnd=**200772**（注意：本次不是历史记录的 266726，最小化 -32000），无 WebView → 先手工打开。
+- **WebView 打开路径（本次实测，全部一次命中）**：`SetWindowPos(200772,0,-1827,214,844,762,SWP_SHOWWINDOW)`
+  → 竖栏通讯录 **(51,180)**（图标绘制在 y≈177，本机竖栏无 40px 偏移）→ 通讯录页点「公众号、服务号 218」**(200,204)**
+  → 滚轮 60+40+14+6 格到 W 段（A→S/T→W）→「无语子点点」画在 **y≈453**，点 **(250,453)** 直接命中（无需 +50 偏移）
+  → 资料卡「查看历史消息」**(564,263)** → 窗口 844→1288 宽，右栏 tab 打开 WebView。
+- 关键辅助：`GetWindowTextW` 必须用 `create_unicode_buffer`，用 `create_string_buffer`+utf-8 解码会全成乱码/单字符（已踩坑）。
+- sync.py（12:03→12:05）：harvest 命中 `SubscriptionProfile/profile.html` → idx0「摸鱼」mid=2247484415 已知 → **立即增量结束**；
+  fetch 90/90 OK、build 90 skipped 0、commit `baca8f0` 已 push，HEAD==origin/main==baca8f0，工作区干净。
+- 结论：**0 新增**。列表顶部仍是「昨天 摸鱼」(12-08) → 12-09 尚未发文，积压 0。
+- ⚠️ 副作用：本次 commit 含 **93 项**，其中 90 个是仓库根 `reviews/*.md`（今日 11:25-11:26 由另一会话批量生成的"文章归纳与评价"），
+  被 sync.py 的 git add 一起提交推上去了；文章本体 articles/、images/、state/index.json **未变**。若大王不想把 reviews 入库，需 `git rm -r --cached reviews` 再提交。
+- 收尾：微信 SW_MINIMIZE 复原；%TEMP%/wyz_diag 已删，未落工作区。
