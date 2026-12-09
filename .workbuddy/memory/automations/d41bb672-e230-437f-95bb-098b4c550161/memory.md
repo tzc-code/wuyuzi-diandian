@@ -1265,3 +1265,17 @@
   commit `79363e9`（README 时间戳 + automation memory）已 push，HEAD==origin/main==79363e9，工作区干净。
 - 结论：**0 新增**。列表顶部仍是「星期三 纪念一下」(12-02) → 12-03~12-07 无发文，积压 0。
 - 收尾：微信已 SW_MINIMIZE 复原；%TEMP%/wyz_diag 已删，未落工作区。
+
+## 2026-12-08 12:06 自动化执行（**新增 1 篇**，push `04108ed`）
+- 前置：Weixin.exe 5 进程在跑；主窗口 hwnd=266726 最小化 (-32000)，无 WebView → 先手工打开 WebView 再跑 sync。
+- **本次 WebView 打开路径（最短，下次直接用这条）**：
+  `SetWindowPos(hwnd,0,-1827,214,844,762,SWP_SHOWWINDOW)` 恢复 → 点竖栏通讯录 **(51,185)**（本次画在 185、无 40px 偏移，直接命中）
+  → 通讯录页点「公众号、服务号」分组 (200,204) → 列表滚 60+50+12 格到 W 段
+  → 「无语子点点」在 W 段最后（画在 y≈186）→ 点 (250,186) 打开资料卡
+  → 点「查看历史消息」(284,263) → **新版微信不再撑宽窗口，改为右栏 tab 打开 WebView**（窗口仍 948 宽）。
+- sync.py（12:03→12:06，约 3.5min）：harvest 命中 `SubscriptionProfile/profile.html` →
+  idx0「摸鱼」mid=2247484415 抓取成功（15s）→ idx1「纪念一下」已知 → 增量结束；
+  fetch 90/90 OK、build 90 skipped 0、commit `04108ed`（4 项：README + index + 新 md + 时间戳）已 push，HEAD==origin/main==04108ed，工作区干净。
+- 新增：**2026-12-08 02:43「摸鱼」**（副标题：比特币泡沫与A股价值探析，mid=2247484415），正文无图（0 处引用）。
+- 现状：articles 90 个 md / images 79 张；积压 0。
+- 收尾：微信已 SW_MINIMIZE 复原；%TEMP%/wyz_diag 已删，未落工作区。
