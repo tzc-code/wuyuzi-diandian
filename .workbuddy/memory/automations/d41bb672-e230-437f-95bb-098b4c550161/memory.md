@@ -1293,3 +1293,16 @@
 - ⚠️ 副作用：本次 commit 含 **93 项**，其中 90 个是仓库根 `reviews/*.md`（今日 11:25-11:26 由另一会话批量生成的"文章归纳与评价"），
   被 sync.py 的 git add 一起提交推上去了；文章本体 articles/、images/、state/index.json **未变**。若大王不想把 reviews 入库，需 `git rm -r --cached reviews` 再提交。
 - 收尾：微信 SW_MINIMIZE 复原；%TEMP%/wyz_diag 已删，未落工作区。
+
+## 2026-12-10 12:06 自动化执行（0 新增，harvest 成功，push `8c42b3d`）
+- 前置：Weixin.exe 5 进程在跑；主窗口 hwnd=**200772** 最小化 (-32000)，但 **WebView 已开**（右栏停在「摸鱼」文章页）→ 无需手工打开公众号主页。
+- **新发现·副屏黑屏**：`ImageGrab.grab` 截左副屏区域全黑（显示器休眠/副屏未点亮），无法像素定位。
+  且 `SetWindowPos(200772,…)` **返回 0 + err=1400 (ERROR_INVALID_WINDOW_HANDLE)** → 换 `MoveWindow` 一次成功（ret=1）。
+  ⇒ **下次搬窗口一律用 MoveWindow，不用 SetWindowPos**（本机该句柄对 SetWindowPos 无效）。
+- 处置：MoveWindow 搬到主屏 (40,40,948,762) 截图确认 WebView 内容 → 直接跑 sync.py（harvest 自带 goto_profile 回主页，无需人工点）。
+- sync.py（12:02→12:05，约 3min）：harvest 命中 article 页(mid=2247484415) → 「回主页」自动跳到
+  `SubscriptionProfile/profile.html` → 增量已知 90 → **idx0「摸鱼」mid=2247484415 已知 → 立即增量结束**；
+  fetch 90/90 OK、build 90 skipped 0、commit `8c42b3d`（README 时间戳 1 项）已 push，HEAD==origin/main==8c42b3d，工作区干净。
+- 结论：**0 新增**。列表顶部仍是「摸鱼」(12-08) → 12-09、12-10 均未发文，积压 0。
+- 收尾：文档窗口 MoveWindow 回原位 (-1827,214) + SW_MINIMIZE；%TEMP%/wyz_diag 已删。
+- 备注：12-09 误入库的 `reviews/*.md`（90 个）仍在仓库里，本次未再变动；是否 `git rm -r --cached reviews` 待大王决定。
