@@ -1436,5 +1436,47 @@
   "refs": [],
   "ext": [],
   "unresolved": []
+ },
+ "2247484432": {
+  "title": "消费税改革",
+  "subtitle": "税制改革：从生产端转向消费端，治理模式转变与挑战并存",
+  "subtitle_src": "llm",
+  "date": "2026-12-14",
+  "datetime": "2026-12-14 18:03",
+  "url": "https://mp.weixin.qq.com/s?__biz=MzYzMTIxMjk4NQ==&mid=2247484432&idx=1&sn=f2353b119612eb8e02009cfa43acf02e&chksm=f17991bd3085231c0c2728eaba82f702fc329d5fb4a6cb2b0ede1e3ea0f63b3f87e7e7715e14&scene=126",
+  "file": "articles/2026-12-14 消费税改革.md",
+  "imgs": 0,
+  "chars": 726,
+  "refs": [],
+  "ext": [],
+  "unresolved": []
+ },
+ "2247484424": {
+  "title": "qqq",
+  "subtitle": "有色大宗新周期，A股加息牛可期",
+  "subtitle_src": "llm",
+  "date": "2026-12-14",
+  "datetime": "2026-12-14 16:07",
+  "url": "https://mp.weixin.qq.com/s?__biz=MzYzMTIxMjk4NQ==&mid=2247484424&idx=1&sn=bd28f438175a6f9720c6ac5ee41d4a40&chksm=f1aa49042ddce5a0f99b334e71a14aa262be26bbe6fbce3b66c315b5fd072518e07a65f55558&scene=126",
+  "file": "articles/2026-12-14 qqq.md",
+  "imgs": 0,
+  "chars": 1302,
+  "refs": [],
+  "ext": [],
+  "unresolved": []
+ },
+ "2247484420": {
+  "title": "巴顿减速带",
+  "subtitle": "美法西斯化风险加剧，中国加息牛可期",
+  "subtitle_src": "llm",
+  "date": "2026-12-10",
+  "datetime": "2026-12-10 11:56",
+  "url": "https://mp.weixin.qq.com/s?__biz=MzYzMTIxMjk4NQ==&mid=2247484420&idx=1&sn=045728576d949b644ebfa35127fbc8e4&chksm=f1e0a9d95bfb2a70d100ae719930f26cd323c2f77e8e71eb2514be04ad770669ed3e85799d42&scene=126",
+  "file": "articles/2026-12-10 巴顿减速带.md",
+  "imgs": 10,
+  "chars": 4248,
+  "refs": [],
+  "ext": [],
+  "unresolved": []
  }
 }

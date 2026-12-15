@@ -5,9 +5,10 @@ sync.py —— 增量同步「无语子点点」的全部文章到 GitHub
 流程:
   1) harvest_list.py   (WYZ_INCREMENTAL=1) 微信界面里只抓「上次之后的新文章」的链接
   2) fetch_articles.py 用这些新链接 HTTP 直取正文(链接里的 key 是会话级, 必须紧接第 1 步)
-  3) fix_tables.py --fix  把「被拍平成纯文本的表格」在 store/ 里重建成 <table>
-  4) build_repo.py     生成 Markdown + README + state/index.json
-  5) git commit & push
+  3) fix_tables.py --fix     把「被拍平成纯文本的表格」在 store/ 里重建成 <table>
+  4) ocr_screenshots.py --pending  把文中「文字截图」识别成文字写回 store/(图片仍保留)
+  5) build_repo.py           生成 Markdown + README + state/index.json
+  6) git commit & push
 
 用法: python sync.py            # 完整同步
       python sync.py --no-push  # 只本地构建
@@ -112,7 +113,10 @@ def main():
     #    必须早于 build —— articles/*.md 由 store/ 生成, 只改 md 会被下次构建覆盖。
     run('fix_tables.py', args=['--fix'])
 
-    # 4) 构建仓库文件
+    # 4) 文字截图 OCR -> 写回 store/(必须早于 build)
+    run('ocr_screenshots.py', args=['--pending'])
+
+    # 5) 构建仓库文件
     run('build_repo.py')
 
     # 5) 提交推送
