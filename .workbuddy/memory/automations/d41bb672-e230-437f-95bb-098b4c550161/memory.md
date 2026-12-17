@@ -7,6 +7,17 @@
 
 ## 执行历史
 
+### 2026-12-16 12:00-12:05（**成功：0 新增（正常）**，push `468aa7a`）
+- 前置：`tasklist` 见 5 个 `Weixin.exe`（主 PID 19092，同 12-15）→ 未走跳过分支。起点 `4e00881`。
+- 跑 1 次 `tools/sync.py`（rc=0，12:00→12:04:49 ≈4m，harvest 约 1m→12:01:26 起）。
+- harvest 走**正常增量路径**：`命中 WebView hwnd=265082`（本号文章 mid=2247484424，biz=MzYzMTIxMjk4NQ==）
+  → `回主页` 成功 → `增量模式: 已知 93 篇` → `[idx 0] '消费税改革' y=593` → `click生效方式 = host`
+  → `命中已知文章 mid=2247484432 -> 增量结束`，`incremental collected 93`。
+- build **93** / skipped 0 / index **93**；三处一致（md 93 == index 93 == articles.json 93），images 89。**本次新增 0 篇**。
+- commit **`468aa7a`**（3 files：README 时间戳 + 12-15 遗留未提交的日报与 automation memory 13 行）**push 成功**，
+  `HEAD == origin/main == 468aa7a`，工作树 clean。属正常 0 新增轮次。
+- 最新仍 **2026-12-14「消费税改革」**。待决：`reviews/` 仍留仓库未 `git rm --cached`（12-10 起挂起）。
+
 ### 2026-12-15 12:02-12:06（**成功：0 新增（正常）**，push `4e00881`）
 - 前置：`tasklist` 见 5 个 `Weixin.exe`（主 PID 19092，与 09:51 同 PID）→ 未走跳过分支。起点 `fc04f0a`。
 - 跑 1 次 `tools/sync.py`（rc=0，12:02:15→12:05:44 ≈3m29s）：harvest 68s / fetch 114s / ocr 1s / build 17s。
