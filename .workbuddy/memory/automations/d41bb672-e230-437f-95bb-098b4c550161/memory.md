@@ -7,6 +7,15 @@
 
 ## 执行历史
 
+### 2026-12-22 12:02-12:05（**失败：模式 E′ 连续第 6 轮（全桌面 0 个微信 WebView 页）**，0 新增；push `bfa7311` 属失败副产物）
+- 前置：`tasklist` 见 5 个 `Weixin.exe`（主 PID 19092，与 12-14~12-21 同）→ 未走跳过分支。起点 `04f09a2`。
+- 跑 1 次 `tools/sync.py`（rc=0，12:02:43 harvest 起 → 12:05:29 done ≈2m46s）：build 93 / skipped 0 / index 93。
+- harvest.log：`已唤醒微信主窗口 hwnd=264042` → `扫描 25s 未发现 WeChatAppEx 渲染的页面` → `未登录(或仍在登录窗口)` → `!! 找不到该号的 WebView`，已还原最小化。
+- 三处一致：`articles/*.md`=93 == `state/index.json`=93，images 89。**本次新增 0 篇**，最新仍 2026-12-14「消费税改革」。
+- commit **`bfa7311`**（3 files：README 时间戳 + 12-21 日报 + 12-21 memory 段）**push 成功**，`git ls-remote origin main == bfa7311`。
+- 阻塞项不变：需人工在微信里打开「无语子点点」主页/任一文章页（若弹登录窗先扫码）。`reviews/` 仍未 `git rm --cached`（挂起）。
+- 备注：连续 6 轮同签名空转，建议暂停本 automation 至人工恢复。
+
 ### 2026-12-21 12:01-12:04（**失败：模式 E′ 连续第 5 轮（全桌面 0 个微信 WebView 页）**，0 新增；push `04f09a2` 属失败副产物）
 - 前置：`Get-Process Weixin` 见 5 个进程（主 PID 19092，与 12-14~12-20 同）→ 未走跳过分支。起点 `95e7a73`。
 - 跑 1 次 `tools/sync.py`（rc=0，12:01:01→12:04:11 ≈3m10s）：harvest 39s、fetch 117s（93/93 OK）、ocr 0、build 93/0/93。
