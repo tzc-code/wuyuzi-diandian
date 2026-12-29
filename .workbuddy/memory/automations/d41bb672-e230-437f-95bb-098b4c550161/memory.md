@@ -7,6 +7,15 @@
 
 ## 执行历史
 
+### 2026-12-28 12:02-12:06（**失败：模式 E′ 连续第 12 轮（全桌面 0 个微信 WebView 页）**，0 新增；push `83a495b` 属失败副产物）
+- 前置：`tasklist //FI "IMAGENAME eq Weixin.exe"` 见 5 个 `Weixin.exe`（主 PID 19092 与 12-14~12-27 同）→ 未走跳过分支。起点 `2697033`。
+- 跑 1 次 `tools/sync.py`（rc=0，harvest 12:02:57 起 → 12:05:43 done ≈3m）：fetch 93/93 OK、build 93 / skipped 0 / index 93。
+- harvest.log：`已唤醒微信主窗口 hwnd=2558242`（新值，此前 2170238 等）→ `扫描 25s 未发现 WeChatAppEx 渲染的页面` → `未登录(或仍在登录窗口)` → `!! 找不到该号的 WebView`，已还原最小化。
+- 三处一致：`articles/*.md`=93 == `state/index.json`=93 == build 93，images 89。**本次新增 0 篇**，最新仍 2026-12-14「消费税改革」。
+- commit **`83a495b`**（3 files：README 时间戳 + 12-27 日报 + 12-27 automation memory 段；README 无非时间戳 diff）**push 成功**，`git ls-remote origin main == 83a495b`。
+- 阻塞项不变：需人工在微信里打开「无语子点点」主页/任一文章页（若弹登录窗先扫码）。`reviews/` 仍未 `git rm --cached`（挂起）。
+- 备注：连续 12 轮同签名空转，强烈建议暂停本 automation 至人工恢复。
+
 ### 2026-12-27 12:02-12:06（**失败：模式 E′ 连续第 11 轮（全桌面 0 个微信 WebView 页）**，0 新增；push `2697033` 属失败副产物）
 - 前置：`tasklist` 见 1 个 `Weixin.exe` PID 19092（与 12-26 同）+ 7 个 `WeChatAppEx.exe` 残留 → 未走跳过分支。起点 `025a6e7`。
 - 跑 1 次 `tools/sync.py`（rc=0，harvest 12:02:42 起 → 12:05:37 done ≈3m）：fetch 93/93 OK、fix_tables 0、ocr 0、build 93 / skipped 0 / index 93。
