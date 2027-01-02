@@ -138,11 +138,6 @@
     "file": "articles/2026-05-12 重资产再谈.md"
    },
    {
-    "mid": "2247484220",
-    "title": "123456789",
-    "file": "articles/2026-09-04 123456789.md"
-   },
-   {
     "mid": "2247483685",
     "title": "消费预测",
     "file": "articles/2026-04-13 消费预测.md"
@@ -1330,13 +1325,7 @@
   "file": "articles/2026-11-22 2026.11.22.md",
   "imgs": 5,
   "chars": 2007,
-  "refs": [
-   {
-    "mid": "2247483663",
-    "title": "美元周期",
-    "file": "articles/2026-04-13 美元周期.md"
-   }
-  ],
+  "refs": [],
   "ext": [
    {
     "url": "https://www.zhihu.com/question/2106680675231339228/answer/2107404368609808740?share_code=c70wJRrlhlUW&utm_psn=2107876341982950124",
